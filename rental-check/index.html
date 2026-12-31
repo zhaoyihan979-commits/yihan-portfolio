@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>租房测算 · 3分钟测出你该租多少钱的房</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FAF6EF;--paper2:#FFFDF8;--ink:#3B2A1A;--muted:#8A7968;--orange:#E86A1C;--orange2:#F07D2B;--brick:#C7512C;--brown:#33241A;--brown2:#463222;--line:#EFE3D0;--soft:#EFE3D0;--cream-on-dark:#FFF6E8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));-webkit-tap-highlight-color:transparent;position:relative;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(#E8D9BE 1.2px,transparent 1.3px);background-size:22px 22px;opacity:.45}
+body::after{content:"";position:fixed;top:-160px;right:-160px;width:460px;height:460px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(240,125,43,.20),rgba(240,125,43,0) 68%)}
+.serif{font-family:"Noto Serif SC","Songti SC",serif}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+button{font:inherit;cursor:pointer}.hidden{display:none!important}
+.mast{padding:22px 2px 6px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.mast .brand{font-weight:900;letter-spacing:.06em;font-size:17px}
+.mast .brand em{font-style:normal;color:var(--orange)}
+.mast .meta{font-size:12.5px;color:var(--muted);background:#FFF3E4;border:1px solid #F6DFC2;padding:6px 12px;border-radius:999px;font-weight:700}
+.hero{padding:36px 0 10px;text-align:left}
+.hero .issue{display:inline-block;background:#FFE9D2;color:#B44E0E;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:800;letter-spacing:.06em;margin-bottom:20px}
+.hero h1{font-size:clamp(36px,9vw,60px);line-height:1.22;margin:0 0 18px;font-weight:900;color:#2E2015}
+.hero h1 .hl{color:var(--orange);background:linear-gradient(transparent 62%,#FFD9AE 62%);padding:0 4px;border-radius:6px}
+.hero p.lede{font-size:16.5px;line-height:1.9;color:#66543F;margin:0 0 26px;max-width:650px}
+.hero p.lede b{color:#B44E0E}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
+.facts>div{background:var(--paper2);border:1px solid var(--line);border-radius:20px;padding:16px 6px;text-align:center;box-shadow:0 8px 24px rgba(120,80,30,.07)}
+.facts .n{font-size:26px;font-weight:900;line-height:1.1;color:#2E2015}
+.facts .t{font-size:12px;color:var(--muted);margin-top:5px}
+.cta{display:block;width:100%;background:linear-gradient(135deg,var(--orange2),#E85D10);color:#fff;border:0;border-radius:999px;padding:18px;font-size:18px;font-weight:900;letter-spacing:.08em;text-align:center;min-height:62px;box-shadow:0 14px 30px rgba(232,106,28,.32);transition:transform .15s,box-shadow .15s}
+.cta:active{transform:scale(.985);box-shadow:0 8px 20px rgba(232,106,28,.28)}
+.cta-note{text-align:center;font-size:13px;color:var(--muted);margin:14px 0 0}.cta-note b{color:var(--ink)}
+.sec{padding:42px 0 4px}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.sec-head .no{width:34px;height:34px;border-radius:50%;background:#FFE9D2;color:#B44E0E;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;flex:0 0 34px}
+.sec-head h2{font-size:25px;margin:0;font-weight:900;color:#2E2015}
+.sec-head .side{margin-left:auto;font-size:12.5px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:1fr;gap:14px}
+.card{background:var(--paper2);border:1px solid var(--line);border-radius:24px;padding:24px 22px;box-shadow:0 10px 28px rgba(120,80,30,.07)}
+.card .idx{font-size:15px;font-weight:900;color:#B44E0E;letter-spacing:.12em}
+.card:nth-child(1) .idx::after{content:" 🧾"}.card:nth-child(2) .idx::after{content:" 🚇"}.card:nth-child(3) .idx::after{content:" 🔍"}
+.card h3{margin:12px 0 8px;font-size:20px;font-weight:900}
+.card p{margin:0;font-size:14.5px;line-height:1.85;color:#66543F}
+.card .eg{margin-top:14px;font-size:13px;background:#FFF6E9;border-radius:14px;padding:11px 13px;color:var(--muted);line-height:1.7}
+.card .eg b{color:#B44E0E}
+@media(min-width:720px){.cards{grid-template-columns:repeat(3,1fr)}}
+.tags{display:flex;flex-wrap:wrap;gap:10px;padding:2px 0 6px}
+.tag{border:1px solid #F0DCC0;background:var(--paper2);padding:9px 16px;border-radius:999px;font-size:14.5px;font-weight:700;box-shadow:0 4px 14px rgba(120,80,30,.05)}
+.tag.hot{background:#FFE9D2;color:#9A4208;border-color:#F6CFA3}
+.tag.warn{color:#B44E0E;background:#FFF3E4}
+.dims{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dim{background:var(--paper2);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 8px 22px rgba(120,80,30,.06)}
+.dim .dn{font-weight:900;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.dim .dn span{font-size:11px;color:#B44E0E;background:#FFE9D2;border-radius:999px;padding:3px 8px;font-weight:900}
+.dim p{margin:8px 0 0;font-size:13px;line-height:1.75;color:var(--muted)}
+@media(min-width:720px){.dims{grid-template-columns:repeat(4,1fr)}}
+.final-cta{margin:44px 0 0;background:linear-gradient(145deg,#3D2A1C,#2B1D12);color:var(--cream-on-dark);border-radius:28px;padding:36px 26px;text-align:center;box-shadow:0 20px 44px rgba(60,38,18,.25)}
+.final-cta h2{margin:0 0 10px;font-size:27px;font-weight:900}
+.final-cta p{margin:0 auto 22px;font-size:14.5px;color:#E4CFA9;line-height:1.85;max-width:520px}
+.final-cta .cta{max-width:420px;margin:0 auto}
+footer{padding:28px 4px 48px;font-size:12.5px;line-height:1.9;color:var(--muted)}
+.quiz-top{position:sticky;top:0;background:rgba(250,246,239,.92);backdrop-filter:blur(10px);z-index:5;padding:14px 0 12px}
+.quiz-bar{display:flex;align-items:center;gap:14px;padding:0 0 14px}
+.back-btn{background:var(--paper2);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:800;font-size:14px;min-height:44px;color:var(--ink);box-shadow:0 4px 14px rgba(120,80,30,.06)}
+.qcount{margin-left:auto;font-weight:900;font-size:16px}.qcount small{color:var(--muted);font-weight:500}
+.progress{height:10px;border-radius:999px;background:#F1E4CE;overflow:hidden}
+.progress i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--orange2),#E85D10);width:5%;transition:width .35s ease}
+.q-body{padding:36px 0 64px;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.q-body{animation:none}.progress i{transition:none}}
+.q-dim{display:inline-block;background:#FFE9D2;color:#B44E0E;font-size:13px;font-weight:900;letter-spacing:.08em;padding:7px 14px;border-radius:999px;margin-bottom:18px}
+.q-title{font-size:clamp(25px,6.2vw,34px);line-height:1.5;font-weight:900;margin:0 0 12px;color:#2E2015}
+.q-hint{font-size:14.5px;color:var(--muted);line-height:1.85;margin:0 0 28px}
+.opts{display:flex;flex-direction:column;gap:13px}
+.opt{display:flex;align-items:center;gap:15px;text-align:left;width:100%;background:var(--paper2);border:1.5px solid var(--line);border-radius:20px;padding:18px;min-height:68px;color:var(--ink);box-shadow:0 8px 22px rgba(120,80,30,.06);transition:border-color .15s,background .15s,transform .15s}
+.opt:active{transform:scale(.99)}
+.opt .letter{flex:0 0 38px;height:38px;border-radius:50%;border:1.5px solid #EBCFA9;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;background:#FFF6E9;color:#B44E0E}
+.opt .ot{font-size:16.5px;font-weight:700;line-height:1.55}
+.opt .os{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:3px;line-height:1.6}
+.opt.sel{background:#FFF1E0;border-color:var(--orange);box-shadow:0 12px 28px rgba(232,106,28,.18)}
+.opt.sel .letter{background:var(--orange);border-color:var(--orange);color:#fff}
+.q-foot{margin-top:28px;font-size:12.5px;color:var(--muted);text-align:center}
+.reveal{background:linear-gradient(150deg,#3D2A1C,#281A10);color:var(--cream-on-dark);border-radius:30px;padding:40px 26px 32px;box-shadow:0 24px 52px rgba(60,38,18,.30);margin-top:14px;position:relative;overflow:hidden}
+.reveal::after{content:"";position:absolute;top:-120px;right:-120px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(240,125,43,.35),transparent 68%);pointer-events:none}
+.reveal>*{position:relative;z-index:1}
+.reveal .rk{display:inline-block;background:rgba(255,233,210,.14);color:#FFC98A;font-size:13px;font-weight:900;letter-spacing:.18em;padding:7px 14px;border-radius:999px;margin-bottom:18px}
+.reveal .rtype{font-size:clamp(31px,7.5vw,46px);font-weight:900;line-height:1.32;margin:0 0 10px}
+.reveal .rdesc{font-size:15px;line-height:1.9;color:#E4CFA9;margin:0 0 28px;max-width:620px}
+.rent-box{background:rgba(255,246,232,.08);border:1px solid rgba(255,201,138,.35);border-radius:22px;padding:22px;margin-bottom:16px}
+.rent-box .rl{font-size:13px;letter-spacing:.12em;color:#FFC98A;font-weight:800}
+.rent-box .rv{font-size:clamp(30px,7.6vw,46px);white-space:nowrap;font-weight:900;line-height:1.28;margin:6px 0 4px}
+.rent-box .rv small{font-size:16px;font-weight:500;color:#E4CFA9}
+.rent-box .rr{font-size:14px;color:#E4CFA9;line-height:1.85}.rent-box .rr b{color:#fff}
+.top3{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:24px}
+.top3>div{background:rgba(255,246,232,.07);border:1px solid rgba(255,201,138,.28);border-radius:18px;padding:15px 8px;text-align:center}
+.top3 .tn{font-size:12.5px;color:#E4CFA9}.top3 .tv{font-size:27px;font-weight:900;line-height:1.35}
+.top3 .tv small{font-size:12px;color:#E4CFA9;font-weight:500}
+.r-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.r-actions button{padding:16px 10px;font-weight:900;font-size:15.5px;min-height:58px;border-radius:999px}
+.btn-ghost{background:transparent;color:var(--cream-on-dark);border:1.5px solid rgba(255,201,138,.55)}
+.btn-solid{background:linear-gradient(135deg,var(--orange2),#E85D10);color:#fff;border:0;box-shadow:0 12px 28px rgba(232,106,28,.35)}
+.radar-wrap{display:grid;grid-template-columns:1fr;gap:10px;background:var(--paper2);border:1px solid var(--line);border-radius:26px;padding:24px 20px;box-shadow:0 12px 30px rgba(120,80,30,.07)}
+@media(min-width:720px){.radar-wrap{grid-template-columns:340px 1fr;align-items:center;gap:32px}}
+.radar-box{text-align:center}
+.bars{display:flex;flex-direction:column;gap:13px;padding:8px 0}
+.bar-row{display:grid;grid-template-columns:76px 1fr 36px;align-items:center;gap:11px;font-size:14px}
+.bar-row .bn{font-weight:700}
+.bar-track{height:12px;border-radius:999px;background:#F1E4CE;overflow:hidden}
+.bar-track i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#F5A25C,var(--orange))}
+.bar-row.top .bar-track i{background:linear-gradient(90deg,var(--orange2),#D94F08)}
+.bar-row .bv{font-weight:900;text-align:right}
+.bar-note{font-size:13px;color:var(--muted);line-height:1.85;margin:6px 0 0}
+.plans{display:grid;grid-template-columns:1fr;gap:16px;padding:8px 0 4px}
+@media(min-width:760px){.plans{grid-template-columns:repeat(3,1fr)}}
+.plan{background:var(--paper2);border:1.5px solid var(--line);border-radius:26px;padding:26px 22px;position:relative;box-shadow:0 12px 30px rgba(120,80,30,.07)}
+.plan.rec{border-color:var(--orange);box-shadow:0 20px 42px rgba(232,106,28,.20)}
+.plan .badge{position:absolute;top:-14px;right:20px;background:linear-gradient(135deg,var(--orange2),#E85D10);color:#fff;font-size:12.5px;font-weight:900;letter-spacing:.1em;padding:6px 14px;border-radius:999px;box-shadow:0 8px 18px rgba(232,106,28,.30)}
+.plan .pn{font-size:13px;font-weight:900;letter-spacing:.14em;color:#B44E0E}
+.plan h3{margin:8px 0 4px;font-size:21px;font-weight:900}
+.plan .pr{font-size:31px;font-weight:900;margin:12px 0 2px}.plan .pr small{font-size:13px;font-weight:500;color:var(--muted)}
+.plan .pratio{font-size:13px;color:var(--muted);margin-bottom:16px}
+.cost{background:#FFF6E9;border-radius:16px;padding:14px 15px;font-size:13.5px}
+.cost div{display:flex;justify-content:space-between;padding:4px 0;color:#66543F}
+.cost div.total{border-top:1px solid #EBD9BC;margin-top:9px;padding-top:11px;font-weight:900;font-size:15px;color:var(--ink)}
+.plan ul{margin:16px 0 0;padding:0;list-style:none}
+.plan li{font-size:13.5px;line-height:1.8;padding-left:18px;position:relative;color:#66543F;margin-bottom:6px}
+.plan li::before{content:"";position:absolute;left:0;top:10px;width:7px;height:7px;border-radius:50%;background:var(--orange)}
+.redlines{background:#FFF3E4;border:1px solid #F6CFA3;border-radius:24px;padding:24px 22px;margin-top:4px}
+.redlines h3{margin:0 0 14px;font-size:18px;font-weight:900;color:#9A4208}
+.redlines ul{margin:0;padding:0;list-style:none}
+.redlines li{font-size:15px;line-height:1.85;padding-left:24px;position:relative;margin-bottom:7px}
+.redlines li::before{content:"✕";position:absolute;left:0;color:var(--orange);font-weight:900}
+.check{background:var(--paper2);border:1px solid var(--line);border-radius:24px;box-shadow:0 12px 30px rgba(120,80,30,.07)}
+.check ul{margin:0;padding:10px 22px 16px;list-style:none}
+.check li{font-size:15px;line-height:1.8;padding:12px 0 12px 32px;position:relative;border-bottom:1px dashed #EBD9BC}
+.check li:last-child{border-bottom:0}
+.check li::before{content:"";position:absolute;left:2px;top:17px;width:15px;height:15px;border-radius:5px;border:1.5px solid #D9A86C;background:#FFF6E9}
+.check li b{color:#B44E0E}
+.lock{margin-top:42px;background:linear-gradient(150deg,#3D2A1C,#281A10);color:var(--cream-on-dark);border-radius:30px;padding:34px 26px;box-shadow:0 24px 52px rgba(60,38,18,.28)}
+.lock .lk{display:inline-block;background:rgba(255,233,210,.14);color:#FFC98A;font-size:12.5px;font-weight:900;letter-spacing:.2em;padding:7px 14px;border-radius:999px}
+.lock h2{margin:16px 0 10px;font-size:26px;font-weight:900}
+.lock p{margin:0 0 20px;font-size:14.5px;line-height:1.9;color:#E4CFA9}
+.lock ul{margin:0 0 24px;padding:0;list-style:none;display:grid;grid-template-columns:1fr;gap:11px}
+@media(min-width:640px){.lock ul{grid-template-columns:1fr 1fr}}
+.lock li{background:rgba(255,246,232,.07);border:1px solid rgba(255,201,138,.28);border-radius:18px;padding:15px 17px;font-size:14.5px;line-height:1.7}
+.lock li b{display:block;font-size:15.5px;margin-bottom:3px}.lock li span{color:#E4CFA9;font-size:13px}
+.lock-msg{display:none;margin-top:16px;background:rgba(255,201,138,.12);border:1px dashed rgba(255,201,138,.6);border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.85;color:#F6DFC2}
+.lock-msg.show{display:block}
+.toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(20px);background:#33241A;color:#FFF6E8;padding:14px 24px;border-radius:999px;font-size:14.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50;max-width:88vw;text-align:center;box-shadow:0 16px 36px rgba(60,38,18,.30)}
+.toast.show{opacity:1;transform:translateX(-50%)}
+
+/* ===== 手机端：单栏 ===== */
+@media(max-width:640px){
+  .wrap{padding:0 16px}
+  .mast{padding-top:18px}
+  .hero{padding-top:28px}
+  .hero h1{font-size:37px}
+  .hero p.lede{font-size:15.5px;line-height:1.85}
+  .facts{gap:8px}
+  .facts>div{padding:13px 2px;border-radius:16px}
+  .facts .n{font-size:22px}
+  .sec{padding-top:36px}
+  .sec-head h2{font-size:22px}
+  .sec-head .side{display:none}
+  .card,.dim{padding:20px 18px}
+  .q-body{padding:28px 0 56px}
+  .opt{padding:16px;min-height:64px}
+  .reveal{padding:34px 20px 26px;border-radius:26px}
+  .top3{gap:8px}
+  .top3 .tv{font-size:23px}
+  .lock{padding:30px 20px;border-radius:26px}
+  .final-cta{padding:32px 20px}
+}
+
+/* ===== PC 端：宽屏双栏 ===== */
+@media(min-width:1024px){
+  .wrap{max-width:1180px;padding:0 40px}
+  body::after{width:640px;height:640px;top:-220px;right:-220px}
+  .mast{padding:30px 2px 10px}
+  .mast .brand{font-size:19px}
+
+  /* 落地页 Hero：左文案 / 右数据+CTA */
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;column-gap:64px;align-items:center;padding:56px 0 26px;
+    grid-template-areas:"issue facts" "title facts" "lede cta" "lede note"}
+  .hero .issue{grid-area:issue;justify-self:start;margin-bottom:24px}
+  .hero h1{grid-area:title;font-size:64px;line-height:1.18;margin-bottom:22px}
+  .hero p.lede{grid-area:lede;font-size:17.5px;margin:0;align-self:start}
+  .hero .facts{grid-area:facts;gap:14px;margin:0 0 18px;align-self:end}
+  .hero .facts>div{padding:22px 6px;border-radius:22px}
+  .hero .facts .n{font-size:32px}
+  .hero .cta{grid-area:cta}
+  .hero .cta-note{grid-area:note}
+
+  .sec{padding:56px 0 6px}
+  .sec-head{margin-bottom:24px}
+  .sec-head h2{font-size:29px}
+  .cards{gap:20px}
+  .card{padding:30px 28px;border-radius:26px;transition:transform .18s,box-shadow .18s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(120,80,30,.12)}
+  .dims{gap:16px}
+  .dim{padding:22px;border-radius:22px;transition:transform .18s,box-shadow .18s}
+  .dim:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(120,80,30,.10)}
+  .tag{transition:transform .15s,background .15s}
+  .tag:hover{transform:translateY(-2px);background:#FFF3E4}
+  .cta{transition:transform .15s,box-shadow .15s}
+  .cta:hover{transform:translateY(-2px);box-shadow:0 18px 38px rgba(232,106,28,.38)}
+  .final-cta{margin-top:60px;padding:52px 40px;border-radius:32px}
+  .final-cta h2{font-size:32px}
+
+  /* 答题页：左题干 / 右选项 */
+  .quiz-top{padding-top:20px}
+  .q-body{display:grid;grid-template-columns:.9fr 1.1fr;column-gap:72px;align-items:start;padding:64px 0 80px;
+    grid-template-areas:"dim opts" "title opts" "hint opts" "foot opts"}
+  .q-dim{grid-area:dim;justify-self:start}
+  .q-title{grid-area:title;font-size:38px}
+  .q-hint{grid-area:hint;margin:0}
+  .opts{grid-area:opts;gap:15px}
+  .opt{padding:21px 22px;min-height:76px;border-radius:22px}
+  .opt:hover{border-color:#EBCFA9;background:#FFF9F0;transform:translateY(-2px)}
+  .opt.sel:hover{background:#FFF1E0;border-color:var(--orange)}
+  .q-foot{grid-area:foot;text-align:left;margin-top:36px}
+
+  /* 结果页：揭晓卡左结论 / 右租金与Top3 */
+  .reveal{display:grid;grid-template-columns:1.05fr .95fr;column-gap:56px;align-items:center;padding:52px 48px 44px;border-radius:34px;margin-top:22px;
+    grid-template-areas:"rk rent" "type rent" "desc top3" "actions top3"}
+  .reveal .rk{grid-area:rk;justify-self:start}
+  .reveal .rtype{grid-area:type;font-size:50px}
+  .reveal .rdesc{grid-area:desc;margin:0 0 30px;font-size:16px}
+  .reveal .rent-box{grid-area:rent;margin:0 0 16px;padding:28px}
+  .reveal .top3{grid-area:top3;margin:0;align-self:start}
+  .reveal .r-actions{grid-area:actions;max-width:460px}
+  .radar-wrap{padding:36px 40px;border-radius:30px}
+  .plans{gap:22px}
+  .plan{padding:32px 28px;border-radius:28px;transition:transform .18s,box-shadow .18s}
+  .plan:hover{transform:translateY(-4px)}
+  .plan.rec:hover{box-shadow:0 24px 48px rgba(232,106,28,.24)}
+  .redlines,.check{border-radius:28px}
+  .redlines{padding:30px 32px}
+  .check ul{padding:14px 32px 20px}
+  .lock{margin-top:60px;padding:48px;border-radius:34px}
+  .lock h2{font-size:31px}
+  .lock .cta{max-width:460px}
+  footer{padding:36px 4px 60px}
+}
+
+/* ZF-GATE */
+#zf-gate{position:fixed;inset:0;z-index:9999;background:var(--paper);display:flex;align-items:center;justify-content:center;padding:20px}
+#zf-gate .card{width:100%;max-width:420px;background:var(--paper2);border:1px solid var(--line);border-radius:28px;padding:34px 28px;box-shadow:0 18px 50px rgba(120,80,30,.14);text-align:center}
+#zf-gate .lock{font-size:34px;margin-bottom:10px}
+#zf-gate h2{margin:0 0 8px;font-size:24px}
+#zf-gate p{margin:0 0 20px;color:var(--muted);line-height:1.7;font-size:14.5px}
+#zf-code{width:100%;padding:15px 14px;font-size:17px;letter-spacing:.08em;text-align:center;text-transform:uppercase;border:1.5px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);outline:none}
+#zf-code:focus{border-color:var(--orange)}
+#zf-enter{width:100%;margin-top:14px;padding:15px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--orange2),var(--orange));color:#fff;font-size:16.5px;font-weight:900;box-shadow:0 10px 24px rgba(232,106,28,.32)}
+#zf-err{min-height:22px;margin-top:12px;color:var(--brick);font-size:13.5px;font-weight:700}
+body.zf-locked{overflow:hidden}
+</style>
+</head>
+<body>
+<!-- ZF-GATE -->
+<div id="zf-gate" role="dialog" aria-label="请输入兑换码">
+ <div class="card">
+  <div class="lock">🔐</div>
+  <h2 class="serif">租房测算</h2>
+  <p>请输入购买后收到的兑换码<br>一个兑换码供一台设备使用，首次激活后 48 小时内可重复进入，超期失效</p>
+  <input id="zf-code" placeholder="ZF-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
+  <button id="zf-enter" type="button">进入测算</button>
+  <div id="zf-err"></div>
+ </div>
+</div>
+
+<div class="wrap">
+
+<!-- ================= LANDING ================= -->
+<main id="view-landing">
+  <div class="mast">
+    <div class="brand serif">租房测算 <em>·</em> 预算报告</div>
+    <div class="meta">20 题 · 8 大维度 · 约 3 分钟</div>
+  </div>
+
+  <section class="hero">
+    <span class="issue">第 01 期 · 租房预算测算</span>
+    <h1 class="serif">3 分钟测出你<br>该租<span class="hl">多少钱</span>的房</h1>
+    <div class="facts">
+      <div><div class="n serif">20</div><div class="t">道选择题</div></div>
+      <div><div class="n serif">8</div><div class="t">大维度</div></div>
+      <div><div class="n serif">3</div><div class="t">套方案</div></div>
+    </div>
+    <button class="cta" data-start>开始测算 →</button>
+    <p class="cta-note"><b>点选即答，自动跳下一题</b></p>
+  </section>
+
+
+  <section class="sec">
+    <div class="sec-head"><span class="no">壹</span><h2 class="serif">8 大测算维度</h2><span class="side">每题计入权重</span></div>
+    <div class="dims" id="dim-grid"></div>
+  </section>
+
+  <div class="final-cta">
+    <h2 class="serif">先算清楚，再去看房</h2>
+    <p>预算没定就刷房源，越刷越乱。20 道题，3 分钟，<br>先知道自己该租多少钱、什么绝不能让步。</p>
+    <button class="cta" data-start>开始测算 →</button>
+  </div>
+
+  <footer>
+    <div class="rule">
+      本测算为估算工具：建议租金按你的收入占比与答题权重推算，不按城市 / 区域估算参考价，也不构成租房、签约或财务建议。实际租金受地段、小区、房源条件影响很大，请以实地看房与合同条款为准。
+    </div>
+  </footer>
+</main>
+
+<!-- ================= QUIZ ================= -->
+<main id="view-quiz" class="hidden">
+  <div class="quiz-top">
+    <div class="quiz-bar">
+      <button class="back-btn" id="btn-back">← 返回</button>
+      <div class="qcount"><span id="q-now">1</span><small> / 20 题</small></div>
+    </div>
+    <div class="progress"><i id="progress-fill"></i></div>
+  </div>
+  <div class="q-body" id="q-body">
+    <span class="q-dim" id="q-dim"></span>
+    <h2 class="q-title serif" id="q-title"></h2>
+    <p class="q-hint" id="q-hint"></p>
+    <div class="opts" id="q-opts"></div>
+    <p class="q-foot">点选后自动进入下一题 · 可随时返回修改</p>
+  </div>
+</main>
+
+<!-- ================= RESULT ================= -->
+<main id="view-result" class="hidden">
+  <div class="mast">
+    <div class="brand serif">租房测算 <em>·</em> 你的报告</div>
+    <div class="meta">20 题答完 · 结论如下</div>
+  </div>
+
+  <section class="reveal">
+    <div class="rk">测 算 结 果 揭 晓</div>
+    <h2 class="rtype serif" id="r-type"></h2>
+    <p class="rdesc" id="r-desc"></p>
+    <div class="rent-box">
+      <div class="rl">建议月租区间</div>
+      <div class="rv serif" id="r-rent"></div>
+      <div class="rr" id="r-ratio"></div>
+    </div>
+    <div class="top3" id="r-top3"></div>
+    <div class="r-actions">
+      <button class="btn-ghost" id="btn-restart">重新测算</button>
+      <button class="btn-solid" id="btn-share">复制分享文案</button>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="no">壹</span><h2 class="serif">你的 8 维画像</h2><span class="side">0–100 分</span></div>
+    <div class="radar-wrap">
+      <div class="radar-box" id="radar-box"></div>
+      <div>
+        <div class="bars" id="r-bars"></div>
+        <p class="bar-note">分数越高，说明你在取舍里越愿意为它让步 / 付钱。「预算压力」越高，建议租金占收入的比例就压得越低。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="no">贰</span><h2 class="serif">三套方案，照着找</h2><span class="side">含真实月成本</span></div>
+    <div class="plans" id="r-plans"></div>
+    <p class="bar-note" style="margin-top:14px">真实月成本 = 租金 + 水电网估算 + 通勤估算 + 押金 / 中介费按租期摊销。水电与通勤为按你的选择推算的估算值，实际以账单为准。</p>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="no">叁</span><h2 class="serif">你的红线</h2><span class="side">由底线题生成</span></div>
+    <div class="redlines">
+      <h3 class="serif">这几条，宁可不租也别将就</h3>
+      <ul id="r-redlines"></ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="no">肆</span><h2 class="serif">看房核查清单</h2><span class="side">逐项核对</span></div>
+    <div class="check"><ul id="r-check"></ul></div>
+  </section>
+
+  <section class="lock">
+    <div class="lk">完 整 报 告 · 预 览</div>
+    <h2 class="serif">解锁完整租房报告</h2>
+    <p>免费版给了结论和方案。完整版把「怎么找、怎么谈、怎么比」一次说清，适合已经开始刷房源、准备看房的人。</p>
+    <ul>
+      <li><b>区域短名单</b><span>按你的通勤上限与预算，筛出值得看的片区类型与取舍</span></li>
+      <li><b>谈价话术</b><span>可直接发给房东 / 中介的砍价与确认话术</span></li>
+      <li><b>房源对比表</b><span>把候选房源填进来，自动算真实月成本并排序</span></li>
+      <li><b>清单打印版</b><span>看房清单 + 合同核查项，一页纸带去现场</span></li>
+    </ul>
+    <button class="cta" id="btn-unlock">解锁完整报告</button>
+    <div class="lock-msg" id="lock-msg">这是演示版：正式版将通过店铺下单后解锁完整报告。当前页面可免费查看全部结论与三套方案。</div>
+  </section>
+
+  <footer>
+    <div class="rule">
+      免责声明：本报告为估算结果，建议租金仅按收入占比与答题权重推算，未按城市 / 区域估算参考价（同区不同小区差异过大，估算易误导）。水电、通勤、摊销均为估算值，不构成租房、签约或财务建议；签约前请实地看房并逐条核对合同。
+    </div>
+  </footer>
+</main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ============ dimensions ============ */
+var DIMS=[
+ {k:"budget", n:"预算压力", d:"租金占收入多少，你才睡得着"},
+ {k:"commute",n:"通勤便利", d:"愿意为少走路、多睡会付多少钱"},
+ {k:"space",  n:"空间需求", d:"面积、房间数、储物够不够用"},
+ {k:"quiet",  n:"安静采光", d:"噪音、朝向、日照的底线在哪"},
+ {k:"amenity",n:"生活配套", d:"菜市场、便利店、吃喝的距离"},
+ {k:"social", n:"社交氛围", d:"热闹合租还是安静独居"},
+ {k:"stable", n:"居住稳定", d:"怕不怕搬家、房东中途变卦"},
+ {k:"quality",n:"品质设施", d:"装修、家电、水电类型的讲究"}
+];
+var DIM_NAME={}; DIMS.forEach(function(d){DIM_NAME[d.k]=d.n;});
+
+/* ============ questions ============
+   w: dimension weights; meta: hard inputs / redlines */
+var Q=[
+{dim:"硬输入 · 收入",t:"你每个月到手收入大概多少？",h:"选最接近的一档。租金建议按收入占比推算，不问城市、不猜地段价。",
+ o:[{t:"6,000 元以内",w:{budget:10},m:{income:5000}},
+    {t:"6,000 – 10,000 元",w:{budget:8},m:{income:8000}},
+    {t:"10,000 – 15,000 元",w:{budget:6},m:{income:12500}},
+    {t:"15,000 – 25,000 元",w:{budget:4},m:{income:20000}},
+    {t:"25,000 元以上",w:{budget:2},m:{income:32000}}]},
+{dim:"硬输入 · 居住",t:"这次租房，几个人住？",h:"决定户型下限，也影响能不能合租分摊。",
+ o:[{t:"就我一个人",w:{social:2,space:2},m:{people:1}},
+    {t:"两个人（情侣 / 室友）",w:{space:5,social:3},m:{people:2}},
+    {t:"三个人及以上",w:{space:9,social:5},m:{people:3}},
+    {t:"和家人一起住",w:{space:9,stable:6,quiet:4},m:{people:3}},
+    {t:"还没定，看情况",w:{budget:3},m:{people:1}}]},
+{dim:"硬输入 · 通勤",t:"单程通勤，你最多能接受多久？",h:"门到门的时间，包括走路和等车。",
+ o:[{t:"20 分钟以内，越近越好",w:{commute:10}},
+    {t:"30 分钟左右可以",w:{commute:7}},
+    {t:"45 分钟是上限",w:{commute:4,budget:3}},
+    {t:"1 小时也能忍",w:{commute:2,budget:6}},
+    {t:"不太介意，省钱优先",w:{budget:9}}]},
+{dim:"硬输入 · 租期",t:"这次打算住多久？",h:"租期越长，押金和中介费摊到每个月越便宜，也越值得为稳定付费。",
+ o:[{t:"3 – 6 个月，短住",w:{stable:1,budget:4},m:{lease:6}},
+    {t:"1 年左右",w:{stable:5},m:{lease:12}},
+    {t:"1 – 2 年",w:{stable:8,quality:3},m:{lease:18}},
+    {t:"2 年以上，想安定下来",w:{stable:10,quality:4},m:{lease:24}},
+    {t:"看情况，不确定",w:{stable:3},m:{lease:12}}]},
+{dim:"情景权衡 · 通勤 vs 钱",t:"每月便宜 800 元，但单程通勤多 40 分钟，换不换？",h:"一年省 9,600 元，代价是每天路上多 1 小时 20 分钟。",
+ o:[{t:"换，钱更重要",w:{budget:10}},
+    {t:"便宜 400、多 20 分钟可以",w:{budget:5,commute:5}},
+    {t:"不换，时间更贵",w:{commute:10}},
+    {t:"看情况，看工作忙不忙",w:{budget:3,commute:3}}]},
+{dim:"情景权衡 · 空间 vs 品质",t:"同价二选一：老小区大两居，还是新公寓小一居？",h:"老小区面积大、装修旧；新公寓面积小、设施新、有电梯。",
+ o:[{t:"老小区大两居，空间大才舒服",w:{space:10,stable:3}},
+    {t:"新公寓小一居，住着省心",w:{quality:10,commute:2}},
+    {t:"看采光和楼层再定",w:{quiet:6,space:3,quality:3}}]},
+{dim:"情景权衡 · 合租",t:"合租每月省 1,500 元，但要和室友共用卫生间，接受吗？",h:"一年省 18,000 元，代价是早上排队、卫生要磨合。",
+ o:[{t:"接受，省钱最实在",w:{budget:10,social:6},m:{shareOk:true}},
+    {t:"主卧带独卫可以，共用不行",w:{budget:4,quiet:5,space:3},m:{shareOk:false}},
+    {t:"不接受，必须独居",w:{quiet:8,space:4,budget:1},m:{shareOk:false}},
+    {t:"看室友是谁",w:{social:7,budget:3},m:{shareOk:true}}]},
+{dim:"情景权衡 · 安静",t:"临街房每月便宜 500 元，但车流声明显，要吗？",h:"关窗能挡一部分，睡眠浅的人慎选。",
+ o:[{t:"要，我睡眠好",w:{budget:8,amenity:3}},
+    {t:"便宜 800 以上才考虑",w:{budget:5,quiet:5}},
+    {t:"不要，安静没得商量",w:{quiet:10}}]},
+{dim:"情景权衡 · 采光",t:"朝北无直射光每月便宜 600 元，朝南贵但整天有太阳，选哪个？",h:"朝北冬天冷、衣服难干；朝南夏天可能热。",
+ o:[{t:"朝北便宜就行",w:{budget:8}},
+    {t:"朝南，阳光值这个钱",w:{quiet:9,quality:4}},
+    {t:"看楼层和遮挡，看情况",w:{quiet:5,budget:3}}]},
+{dim:"情景权衡 · 配套",t:"楼下就是菜市场和便利店但有点吵，还是安静小区但买菜要走 1 公里？",h:"",
+ o:[{t:"配套优先，下楼就是生活",w:{amenity:10,social:4}},
+    {t:"安静优先，买菜可以网购",w:{quiet:9,amenity:2}},
+    {t:"折中：步行 10 分钟内有超市",w:{amenity:6,quiet:4}}]},
+{dim:"情景权衡 · 装修",t:"简装旧房便宜 700 元，精装拎包入住贵一些，你选？",h:"精装通常家电齐全、少添置；简装可能要自己买家具。",
+ o:[{t:"简装便宜，自己慢慢添",w:{budget:8,space:2}},
+    {t:"精装拎包，省时间省心",w:{quality:10,stable:2}},
+    {t:"看家电新旧再定",w:{quality:5,budget:4}}]},
+{dim:"情景权衡 · 稳定",t:"房东可能一年内卖房的房子便宜 400 元，长期稳定出租的贵 300 元，选？",h:"被中途要求搬走，要重新找房、搬家、再付中介费。",
+ o:[{t:"便宜优先，真卖了再说",w:{budget:8}},
+    {t:"稳定优先，不想被迫搬家",w:{stable:10}},
+    {t:"合同写清赔偿才考虑便宜的",w:{stable:6,budget:4}}]},
+{dim:"情景权衡 · 押付",t:"押一付一每月贵 200 元，押一付三便宜但一次掏三个月，选？",h:"付三省钱但现金流压力大，退租纠纷时也更被动。",
+ o:[{t:"押一付一，现金流安全",w:{budget:4,stable:6},m:{payMonthly:true}},
+    {t:"押一付三，省下 200 是 200",w:{budget:9},m:{payMonthly:false}},
+    {t:"看总价差多少再定",w:{budget:6,stable:3},m:{payMonthly:false}}]},
+{dim:"情景权衡 · 地铁 vs 环境",t:"地铁口 5 分钟但小区环境一般，还是步行 15 分钟到地铁、环境好？",h:"",
+ o:[{t:"地铁口 5 分钟，通勤王道",w:{commute:10,amenity:4}},
+    {t:"步行 15 分钟，环境更重要",w:{quiet:7,quality:5,commute:3}},
+    {t:"有公交 / 骑行方便也行",w:{commute:6,budget:3}}]},
+{dim:"情景权衡 · 储物",t:"同样的钱：多一个储物间 / 大衣柜，还是多一个小阳台？",h:"东西多的人，储物比面积更救命。",
+ o:[{t:"储物间 / 大衣柜",w:{space:9}},
+    {t:"小阳台，晒太阳种花",w:{quiet:6,quality:4}},
+    {t:"都不重要，便宜就行",w:{budget:7}}]},
+{dim:"情景权衡 · 氛围",t:"你更想住在什么样的社区？",h:"",
+ o:[{t:"年轻人多、热闹、有夜生活",w:{social:10,amenity:5}},
+    {t:"安静的居民社区，互不打扰",w:{quiet:8,stable:4}},
+    {t:"无所谓，房子本身好就行",w:{quality:6,space:3}}]},
+{dim:"情景权衡 · 水电",t:"商水商电的公寓房租便宜 300 元，民水民电的住宅贵一些，选？",h:"商水商电夏天开空调，电费可能每月多 200–400 元。",
+ o:[{t:"商水商电，便宜先行",w:{budget:7,quality:3},m:{commercial:true}},
+    {t:"民水民电，长期更划算",w:{budget:5,stable:5,quality:3},m:{commercial:false}},
+    {t:"算过总账再定，看情况",w:{budget:6},m:{commercial:false}}]},
+{dim:"底线题 · 红线",t:"下面哪一项，你绝对不能接受？",h:"这一条会写进你的红线，看房时直接排除。",
+ o:[{t:"和陌生人共用卫生间",w:{quiet:6,space:3},m:{redline:"不与陌生人共用卫生间——合租只看独卫主卧或整租"}},
+    {t:"单程通勤超过 1 小时",w:{commute:9},m:{redline:"单程通勤不超过 1 小时——再便宜也不换时间"}},
+    {t:"无窗 / 暗房，白天要开灯",w:{quiet:9},m:{redline:"拒绝无窗暗房——白天必须有自然光"}},
+    {t:"临街噪音，夜里睡不好",w:{quiet:10},m:{redline:"拒绝临街噪音房——卧室不能正对主干道"}},
+    {t:"押付压力大，一次掏太多",w:{budget:8,stable:4},m:{redline:"押付不超押一付一——现金流不被房租绑架"}}]},
+{dim:"底线题 · 最怕的坑",t:"租房这件事，你最怕踩哪个坑？",h:"会生成对应的核查项，放进看房清单。",
+ o:[{t:"退租时押金被扣光",w:{stable:7,budget:4},m:{fear:"押金",check:"<b>押金条款</b>：合同写清退还条件与时限，入住拍照留档家具家电状态"}},
+    {t:"中介乱收费、货不对板",w:{budget:7,stable:3},m:{fear:"中介费",check:"<b>中介费</b>：签约前书面确认总额与包含服务，拒绝看房后加价"}},
+    {t:"房东中途收房 / 卖房赶人",w:{stable:10},m:{fear:"中途收房",check:"<b>房东稳定性</b>：问清是否自住 / 计划出售，合同写明提前解约赔偿"}},
+    {t:"隔音差、邻居吵",w:{quiet:10},m:{fear:"隔音",check:"<b>隔音实测</b>：傍晚或周末看房，关窗听楼道与邻居动静"}},
+    {t:"水电费虚高、被加价",w:{budget:8,quality:3},m:{fear:"水电费",check:"<b>水电单价</b>：合同写明单价与抄表方式，入住拍水电表底数"}}]},
+{dim:"最后一题 · 总取舍",t:"如果只能保一个，你保什么？",h:"这一题权重最高，决定你的结果类型。",
+ o:[{t:"省钱存钱，住得糙点没关系",w:{budget:12}},
+    {t:"通勤省时，每天多睡半小时",w:{commute:12}},
+    {t:"住得舒服，回家是享受",w:{quality:7,quiet:6,space:4}},
+    {t:"稳定省心，几年不用搬",w:{stable:12}},
+    {t:"看情况，均衡就好",w:{budget:3,commute:3,quality:3,stable:3}}]}
+];
+
+/* ============ state ============ */
+var answers=new Array(Q.length).fill(-1), cur=0, lock=false;
+var $=function(id){return document.getElementById(id);};
+function show(id){
+  ["view-landing","view-quiz","view-result"].forEach(function(v){
+    $(v).classList.toggle("hidden",v!==id);
+  });
+  window.scrollTo(0,0);
+}
+function toast(msg){
+  var t=$("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("show");},2600);
+}
+
+/* ============ landing fill ============ */
+(function(){
+  $("dim-grid").innerHTML=DIMS.map(function(d,i){
+    return '<div class="dim"><div class="dn">'+d.n+"<span>0"+(i+1)+"</span></div><p>"+d.d+"</p></div>";
+  }).join("");
+  document.querySelectorAll("[data-start]").forEach(function(b){
+    b.addEventListener("click",function(){cur=0;show("view-quiz");renderQ();});
+  });
+})();
+
+/* ============ quiz ============ */
+var LETTERS="ABCDE";
+function renderQ(){
+  var q=Q[cur];
+  $("q-now").textContent=cur+1;
+  $("progress-fill").style.width=((cur+1)/Q.length*100)+"%";
+  $("q-dim").textContent=q.dim;
+  $("q-title").textContent=q.t;
+  $("q-hint").textContent=q.h||"";
+  $("q-hint").style.display=q.h?"":"none";
+  $("btn-back").textContent=cur===0?"← 首页":"← 上一题";
+  $("q-opts").innerHTML=q.o.map(function(o,i){
+    return '<button class="opt'+(answers[cur]===i?" sel":"")+'" data-i="'+i+'">'+
+      '<span class="letter">'+LETTERS[i]+'</span><span class="ot">'+o.t+"</span></button>";
+  }).join("");
+  $("q-opts").querySelectorAll(".opt").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      if(lock)return; lock=true;
+      answers[cur]=+btn.dataset.i;
+      $("q-opts").querySelectorAll(".opt").forEach(function(b){b.classList.remove("sel");});
+      btn.classList.add("sel");
+      setTimeout(function(){
+        lock=false;
+        if(cur<Q.length-1){cur++;renderQ();window.scrollTo(0,0);}
+        else finish();
+      },300);
+    });
+  });
+  var body=$("q-body"); body.style.animation="none"; void body.offsetWidth; body.style.animation="";
+}
+$("btn-back").addEventListener("click",function(){
+  if(lock)return;
+  if(cur===0)show("view-landing");
+  else{cur--;renderQ();window.scrollTo(0,0);}
+});
+
+/* ============ scoring ============ */
+function compute(){
+  var raw={},max={},meta={income:8000,people:1,lease:12,shareOk:false,
+    payMonthly:false,commercial:false,redline:"",fear:"",check:""};
+  DIMS.forEach(function(d){raw[d.k]=0;max[d.k]=0;});
+  Q.forEach(function(q,qi){
+    DIMS.forEach(function(d){
+      var m=0; q.o.forEach(function(o){m=Math.max(m,(o.w&&o.w[d.k])||0);});
+      max[d.k]+=m;
+    });
+    var o=q.o[answers[qi]];
+    if(o.w)Object.keys(o.w).forEach(function(k){raw[k]+=o.w[k];});
+    if(o.m)Object.keys(o.m).forEach(function(k){meta[k]=o.m[k];});
+  });
+  var score={};
+  DIMS.forEach(function(d){
+    score[d.k]=max[d.k]?Math.min(100,Math.round(raw[d.k]/max[d.k]*100)):0;
+  });
+  return{score:score,meta:meta};
+}
+function money(n){return "¥"+Math.round(n).toLocaleString("zh-CN");}
+function round100(n){return Math.max(500,Math.round(n/100)*100);}
+
+function finish(){
+  var r=compute(),s=r.score,m=r.meta;
+  /* rent ratio: budget pressure higher -> lower ratio */
+  var ratio=0.36-(s.budget/100)*0.16+((s.quality+s.commute-100)/100)*0.02;
+  ratio=Math.max(0.18,Math.min(0.38,ratio));
+  var mid=round100(m.income*ratio);
+  var lo=round100(mid*0.88),hi=round100(mid*1.12);
+
+  var sorted=DIMS.map(function(d){return{k:d.k,n:d.n,v:s[d.k]};})
+                 .sort(function(a,b){return b.v-a.v;});
+  var top=sorted[0],second=sorted[1];
+  var typeMap={budget:"省钱型",commute:"通勤型",space:"空间型",quiet:"安静型",
+    amenity:"配套型",social:"社交型",stable:"稳定型",quality:"品质型"};
+  var arche=(top.v-second.v<=6)?"平衡型":typeMap[top.k];
+  var housing;
+  if(m.people>=3)housing=s.space>=60?"大两居 / 三居":"两居";
+  else if(m.people===2)housing=s.space>=65?"两居":"一室一厅";
+  else if(s.budget>=62&&m.shareOk&&m.redline.indexOf("共用卫生间")<0)housing="合租主卧";
+  else if(s.space>=65)housing="老小区大一居";
+  else housing="独居一居";
+  var typeLabel=arche+" · "+housing;
+
+  var descMap={
+    "省钱型":"你对价格最敏感，愿意用通勤和条件换真金白银。守住预算上限，剩下的钱存下来比住大房子更让你安心。",
+    "通勤型":"你愿意为时间付费：离得近、睡得够，比省几百块重要。找房先画通勤圈，再在圈里比价格。",
+    "空间型":"你受不了局促，面积和储物是硬指标。宁可小区旧一点，也要住得开、东西有地方放。",
+    "安静型":"睡眠和采光是你的底线，噪音和暗房再便宜也不将就。看房请务必在傍晚实测一次。",
+    "配套型":"你看重下楼就是生活的便利，菜市场、便利店、吃喝的距离直接决定幸福感。",
+    "社交型":"你喜欢有烟火气的社区和合租氛围，热闹对你不是缺点。选室友和社区比选装修更重要。",
+    "稳定型":"你最怕搬家和变卦，愿意为长期稳定多付一点。合同条款和房东靠谱程度要重点核。",
+    "品质型":"你对装修、家电和居住质感有要求，回家要是享受。预算别压太低，品质房值得多花一点。",
+    "平衡型":"你没有单项执念，钱、通勤、舒适都想兼顾。平衡版方案就是为你准备的，别被极端房源带偏。"
+  };
+
+  $("r-type").textContent=typeLabel;
+  $("r-desc").textContent=descMap[arche];
+  $("r-rent").innerHTML=money(lo)+" – "+money(hi)+"<small> / 月</small>";
+  $("r-ratio").innerHTML="约占你月收入的 <b>"+Math.round(ratio*100)+"%</b>（按月入约 "+money(m.income)+
+    " 推算）。预算压力 "+s.budget+" 分——压力越高，这个比例压得越低。超过 "+money(hi)+" 就要慎重，低于 "+money(lo)+" 多半要在通勤或条件上让步。";
+  $("r-top3").innerHTML=sorted.slice(0,3).map(function(d){
+    return '<div><div class="tn">'+d.n+'</div><div class="tv serif">'+d.v+"<small> 分</small></div></div>";
+  }).join("");
+
+  /* bars */
+  $("r-bars").innerHTML=sorted.map(function(d,i){
+    return '<div class="bar-row'+(i<3?" top":"")+'"><span class="bn">'+d.n+
+      '</span><span class="bar-track"><i style="width:'+d.v+'%"></i></span>'+
+      '<span class="bv">'+d.v+"</span></div>";
+  }).join("");
+  drawRadar(s);
+
+  /* plans */
+  var utilBase=(m.commercial?420:260)+(m.people-1)*120;
+  var commuteCost=s.commute>=65?220:s.commute>=40?320:420;
+  function plan(name,rent,points,rec){
+    var util=Math.round(utilBase*(rec?1:name==="省钱版"?0.9:1.2)/10)*10;
+    var com=name==="省钱版"?commuteCost+120:name==="品质版"?Math.max(150,commuteCost-80):commuteCost;
+    var amort=Math.round((rent*0.5)/m.lease/10)*10; /* 中介费约半月租摊销 */
+    var total=rent+util+com+amort;
+    return '<article class="plan'+(rec?" rec":"")+'">'+(rec?'<span class="badge">推荐</span>':"")+
+      '<div class="pn">'+name+'</div><h3 class="serif">'+points.title+"</h3>"+
+      '<div class="pr serif">'+money(rent)+"<small> / 月租金</small></div>"+
+      '<div class="pratio">约占收入 '+Math.round(rent/m.income*100)+"%</div>"+
+      '<div class="cost">'+
+      "<div><span>租金</span><span>"+money(rent)+"</span></div>"+
+      "<div><span>水电网（估算）</span><span>"+money(util)+"</span></div>"+
+      "<div><span>通勤（估算）</span><span>"+money(com)+"</span></div>"+
+      "<div><span>押金 / 中介摊销</span><span>"+money(amort)+"</span></div>"+
+      '<div class="total"><span>真实月成本</span><span>'+money(total)+"</span></div></div>"+
+      "<ul>"+points.items.map(function(x){return "<li>"+x+"</li>";}).join("")+"</ul></article>";
+  }
+  var saverRent=round100(mid*0.78),qualityRent=round100(mid*1.28);
+  $("r-plans").innerHTML=
+    plan("省钱版",saverRent,{title:"先存钱，再升级",items:[
+      m.shareOk?"优先合租主卧 / 远一站地铁的房源":"老小区、步行到地铁 15 分钟的房源",
+      "接受简装和旧家电，自己添置更划算",
+      "守住红线，其余条件能让就让"]},false)+
+    plan("平衡版",mid,{title:"钱和舒服都兼顾",items:[
+      "按建议区间找 "+housing+"，超上限直接跳过",
+      "通勤、采光、配套至少占两样",
+      "押付优先押一付一，合同逐条核"]},true)+
+    plan("品质版",qualityRent,{title:"为质感多付一点",items:[
+      "精装拎包、民水民电、电梯房优先",
+      "近地铁 + 安静采光，不做二选一",
+      "适合打算住满 "+m.lease+" 个月以上再选"]},false);
+
+  /* redlines */
+  var reds=[];
+  if(m.redline)reds.push(m.redline);
+  if(m.fear)reds.push("最怕踩的坑："+m.fear+"——已生成对应核查项，见下方清单第一条");
+  if(s.budget>=65)reds.push("月租超过 "+money(hi)+" 直接放弃——你的预算压力不允许硬扛");
+  if(s.commute>=65)reds.push("通勤超上限的房源不看——你为时间付过费，别临场心软");
+  if(s.quiet>=65&&m.redline.indexOf("噪音")<0&&m.redline.indexOf("暗房")<0)
+    reds.push("安静采光是你的高分项——临街、朝北无光的房源慎选");
+  if(s.stable>=65)reds.push("房东有出售计划的房子不签——稳定是你的核心诉求");
+  $("r-redlines").innerHTML=reds.map(function(x){return "<li>"+x+"</li>";}).join("");
+
+  /* checklist */
+  var checks=[];
+  if(m.check)checks.push(m.check);
+  checks.push("<b>真实月成本</b>：租金 + 水电网 + 通勤 + 摊销，超预算上限就走人");
+  checks.push("<b>水电类型</b>：确认民水民电还是商水商电，单价写进合同");
+  checks.push("<b>采光通风</b>：白天看房，关灯看亮度，开窗听噪音");
+  checks.push("<b>押付方式</b>：押几付几、押金退还条件与时限，逐字核对");
+  checks.push("<b>房东身份</b>：核对房产证 / 授权委托，确认有权出租");
+  checks.push("<b>家电家具</b>：逐件试用并拍照留档，写进合同清单");
+  checks.push("<b>退租条款</b>：提前解约的通知期与违约金，提前谈清");
+  checks.push("<b>周边配套</b>：步行实测地铁、超市、菜市场距离，别信直线距离");
+  $("r-check").innerHTML=checks.map(function(x){return "<li>"+x+"</li>";}).join("");
+
+  /* share text */
+  window._share="我测了租房预算："+typeLabel+"，建议月租 "+money(lo)+"–"+money(hi)+
+    "（约占收入 "+Math.round(ratio*100)+"%），最在乎的是"+sorted[0].n+"（"+sorted[0].v+"分）和"+
+    sorted[1].n+"（"+sorted[1].v+"分）。20 题 3 分钟，你也测测你该租多少钱的房。";
+
+  show("view-result");
+}
+
+/* radar */
+function drawRadar(s){
+  var cx=160,cy=150,R=105,n=DIMS.length;
+  function pt(i,r){
+    var a=-Math.PI/2+i*2*Math.PI/n;
+    return (cx+r*Math.cos(a)).toFixed(1)+","+(cy+r*Math.sin(a)).toFixed(1);
+  }
+  var svg='<svg viewBox="0 0 320 300" width="100%" style="max-width:340px" role="img" aria-label="8维雷达图">';
+  [0.25,0.5,0.75,1].forEach(function(f){
+    svg+='<polygon points="'+DIMS.map(function(_,i){return pt(i,R*f);}).join(" ")+
+      '" fill="none" stroke="#d8cbb0" stroke-width="1"/>';
+  });
+  DIMS.forEach(function(_,i){
+    var p=pt(i,R).split(",");
+    svg+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="#d8cbb0"/>';
+  });
+  svg+='<polygon points="'+DIMS.map(function(d,i){return pt(i,R*Math.max(0.04,s[d.k]/100));}).join(" ")+
+    '" fill="rgba(166,58,42,.28)" stroke="#a63a2a" stroke-width="2.5"/>';
+  DIMS.forEach(function(d,i){
+    var p=pt(i,R+26).split(",");
+    svg+='<text x="'+p[0]+'" y="'+p[1]+'" text-anchor="middle" dominant-baseline="middle" '+
+      'font-size="13" font-weight="700" fill="#1d1912">'+d.n+"</text>";
+    var v=pt(i,R*Math.max(0.04,s[d.k]/100)).split(",");
+    svg+='<rect x="'+(v[0]-3.5)+'" y="'+(v[1]-3.5)+'" width="7" height="7" fill="#a63a2a"/>';
+  });
+  svg+="</svg>";
+  $("radar-box").innerHTML=svg;
+}
+
+/* ============ result actions ============ */
+$("btn-restart").addEventListener("click",function(){
+  answers=new Array(Q.length).fill(-1);cur=0;show("view-landing");
+});
+$("btn-share").addEventListener("click",function(){
+  var text=window._share||"";
+  function done(){toast("分享文案已复制，去粘贴吧");}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallback();});
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");
+    ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done();}
+    catch(e){toast("复制失败，请长按结果页手动复制");}
+    document.body.removeChild(ta);
+  }
+});
+$("btn-unlock").addEventListener("click",function(){
+  $("lock-msg").classList.add("show");
+  toast("演示版：正式版接店铺解锁");
+});
+</script>
+
+<script>
+/* ZF-GATE */
+(function(){
+ var SALT="zf-rental-2027", HASHES=new Set(["5571631394777634", "5342917728241633", "7022708373179935", "1021043396147306", "1616216631008523", "8308358773426012", "1062530142742311", "8115136523093", "5981242000336844", "59381309483488", "5475346914112627", "7916784117310269", "123595836133124", "1927595906191314", "7450753670857260", "5343006109169939", "3075714043900853", "8507830908244277", "2699679405663827", "1005857383243183", "4915668956328342", "2719557439676622", "6787632245836263", "7263499617269776", "1375843014460699", "136654659431839", "478584508383041", "193770442907452", "4178143180686693", "2663962648341016"]), MASTER="7432569380682735";
+ function cyrb53(str,seed){seed=seed||0;var h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;
+  for(var i=0;i<str.length;i++){var ch=str.charCodeAt(i);
+   h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}
+  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
+  h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+  return String(4294967296*(2097151&h2)+(h1>>>0));}
+ var gate=document.getElementById("zf-gate"),input=document.getElementById("zf-code"),
+     err=document.getElementById("zf-err");
+ function unlock(exp){gate.remove();document.body.classList.remove("zf-locked");
+  try{sessionStorage.setItem("zf_unlocked",exp?String(exp):"master");}catch(e){}}
+ var sess=null;try{sess=sessionStorage.getItem("zf_unlocked");}catch(e){}
+ if(sess==="master"||(sess&&Date.now()<Number(sess))){gate.remove();document.body.classList.remove("zf-locked");return;}
+ if(sess){try{sessionStorage.removeItem("zf_unlocked");}catch(e){}}
+ document.body.classList.add("zf-locked");
+ var q=new URLSearchParams(location.search).get("code");
+ if(q)input.value=q.toUpperCase();
+ function attempt(){
+  var v=input.value.trim().toUpperCase().replace(/\s+/g,"");
+  if(!v){err.textContent="请先输入兑换码";return;}
+  var h=cyrb53(SALT+v);
+  if(h===MASTER){unlock(0);return;}
+  if(!HASHES.has(h)){err.textContent="兑换码不正确，请核对后重试";return;}
+  var used={};try{used=JSON.parse(localStorage.getItem("zf_used")||"{}");}catch(e){}
+  var now=Date.now();
+  if(used[h]&&now-used[h]>48*3600*1000){err.textContent="该兑换码已超过48小时有效期，已失效，请联系卖家";return;}
+  if(!used[h]){used[h]=now;try{localStorage.setItem("zf_used",JSON.stringify(used));}catch(e){}}
+  unlock(used[h]+48*3600*1000);
+ }
+ document.getElementById("zf-enter").addEventListener("click",attempt);
+ input.addEventListener("keydown",function(e){if(e.key==="Enter")attempt();});
+ setTimeout(function(){input.focus();},100);
+})();
+</script>
+</body>
+</html>
